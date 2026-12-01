@@ -1,135 +1,21 @@
-import { useEffect, useState } from 'react';
-import { API_URL } from "../shared/api";
-import { loadRazorpayScript } from "../shared/razorpay";
+import { useCallback, useState } from 'react';
+import { useRazorpayPayment } from "../hooks/useRazorpayPayment";
 import plans from "../data/plans.json";
 import { motion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
 import Confetti from 'react-confetti'
 
-const getAuthToken = () => `Bearer ${localStorage.getItem('token')}`;
-
 const SubscriptionComponent = () => {
-    const razorpayKey = import.meta.env.VITE_RAZORPAY_KEY;
-    const [subscription, setSubscription] = useState(null);
-    const [loading, setLoading] = useState(false);
-    const [message, setMessage] = useState({ type: '', text: '' });
-    const [showConfetti, setShowConfetti] = useState(false);  // State for triggering confetti
+    const [showConfetti, setShowConfetti] = useState(false);
 
-    const showMessage = (type, text) => {
-        setMessage({ type, text });
-        setTimeout(() => setMessage({ type: '', text: '' }), 5000);
-    };
+    const triggerConfetti = useCallback(() => {
+        setShowConfetti(true);
+        setTimeout(() => setShowConfetti(false), 5000);
+    }, []);
 
-    const fetchSubscriptionStatus = async () => {
-        setLoading(true);
-        try {
-            const response = await fetch(`${API_URL}/payment/subscription-status`, {
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': getAuthToken(),
-                },
-            });
-
-            const subscriptionData = await response.json();
-
-            if (response.ok) {
-                setSubscription(subscriptionData);
-            } else {
-                throw new Error(subscriptionData.error || 'Failed to fetch subscription status');
-            }
-        } catch (error) {
-            showMessage('error', 'Failed to retrieve subscription status. Please try again later.');
-            console.error('Subscription status error:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const handlePaymentSuccess = async (response) => {
-        const { razorpay_payment_id, razorpay_order_id, razorpay_signature } = response;
-
-        if (!razorpay_payment_id || !razorpay_order_id || !razorpay_signature) {
-            showMessage('error', 'Invalid payment response. Please contact support.');
-            return;
-        }
-
-        setLoading(true);
-        showMessage('info', 'Verifying payment, please wait...');
-        try {
-            const verifyResponse = await fetch(`${API_URL}/payment/verify-payment`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': getAuthToken(),
-                },
-                body: JSON.stringify({ razorpay_payment_id, razorpay_order_id, razorpay_signature }),
-            });
-
-            const verifyData = await verifyResponse.json();
-
-            if (verifyResponse.ok) {
-                showMessage('success', 'Payment successful and subscription updated!');
-                await fetchSubscriptionStatus();
-                setShowConfetti(true);
-                setTimeout(() => setShowConfetti(false), 5000);
-            } else {
-                throw new Error(verifyData.error || 'Payment verification failed');
-            }
-        } catch (error) {
-            showMessage('error', 'Payment verification failed. Please contact support.');
-            console.error('Payment verification error:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
-
-    const handlePayment = async (planId, planPrice) => {
-        setLoading(true);
-        showMessage('info', 'Processing payment, please do not press back or refresh...');
-        try {
-            const response = await fetch(`${API_URL}/payment/create-order`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': getAuthToken(),
-                },
-                body: JSON.stringify({ planType: planId }),
-            });
-
-            const orderData = await response.json();
-
-            if (response.ok) {
-                const options = {
-                    key: razorpayKey,
-                    amount: planPrice * 100,
-                    currency: "INR",
-                    name: "Boardly.in",
-                    description: `Payment for ${planId}`,
-                    order_id: orderData.orderId,
-                    handler: async (response) => {
-                        await handlePaymentSuccess(response);
-                    },
-                    prefill: {
-                        name: orderData.customerName,
-                        email: orderData.customerEmail,
-                    },
-                    theme: {
-                        color: "#3399cc",
-                    },
-                };
-
-                const razorpay = new window.Razorpay(options);
-                razorpay.open();
-            } else {
-                throw new Error(orderData.error || 'Failed to create order');
-            }
-        } catch (error) {
-            showMessage('error', 'Failed to initiate payment. Please try again later.');
-            console.error('Payment initiation error:', error);
-        } finally {
-            setLoading(false);
-        }
-    };
+    const { subscription, loading, message, handlePayment } = useRazorpayPayment({
+        onSuccess: triggerConfetti,
+    });
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -153,15 +39,6 @@ const SubscriptionComponent = () => {
             }
         }
     }
-
-    useEffect(() => {
-        const initialize = async () => {
-            await fetchSubscriptionStatus();
-        };
-
-        initialize();
-        loadRazorpayScript();
-    }, []);
 
     return (
         <div className="subscription-component p-8 bg-gray-50 min-h-[75vh]">
