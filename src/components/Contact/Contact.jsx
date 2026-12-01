@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import emailjs from "@emailjs/browser";
 import Support from "../../assets/support.webp";
 
@@ -10,6 +11,7 @@ function ContactForm() {
         phone: "",
         message: "",
     });
+    const [statusMessage, setStatusMessage] = useState({ type: "", text: "" });
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -36,13 +38,18 @@ function ContactForm() {
                 publicKey
             )
             .then(
-                (result) => {
-                    alert("Message sent successfully!");
-                    console.log(result.text);
+                () => {
+                    setStatusMessage({ type: "success", text: "Message sent successfully!" });
+                    setFormData({
+                        firstName: "",
+                        lastName: "",
+                        email: "",
+                        phone: "",
+                        message: "",
+                    });
                 },
-                (error) => {
-                    alert("Failed to send the message. Please try again later.");
-                    console.log(error.text);
+                () => {
+                    setStatusMessage({ type: "error", text: "Failed to send the message. Please try again later." });
                 }
             );
     };
@@ -55,11 +62,23 @@ function ContactForm() {
 
             <form onSubmit={sendEmail} className="w-full md:w-1/2 max-w-md bg-white p-6 md:p-8 rounded-lg space-y-6">
                 <h2 className="text-2xl font-bold text-gray-800 text-center">Contact Us</h2>
-                <a
-                    href="/landing"
+                {statusMessage.text && (
+                    <div
+                        className={`p-3 rounded-md text-sm font-medium ${
+                            statusMessage.type === "success"
+                                ? "bg-green-100 text-green-800"
+                                : "bg-red-100 text-red-800"
+                        }`}
+                    >
+                        {statusMessage.text}
+                    </div>
+                )}
+                <Link
+                    to="/landing"
                     className="text-[#3c82f6] text-end block font-semibold hover:underline"
-                >Go to Home
-                </a>
+                >
+                    Go to Home
+                </Link>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <input
                         type="text"

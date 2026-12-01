@@ -18,6 +18,7 @@ export default function MentorBooking() {
   const [mentors, setMentors] = useState([]);
   const { currentUser } = useAuth();
   const [popup, setPopup] = useState(false);
+  const [bookingError, setBookingError] = useState("");
 
   const getNextSevenDays = () => {
     const dates = [];
@@ -183,18 +184,18 @@ export default function MentorBooking() {
             });
             setShowConfirmation(true);
           } else {
-            alert("Failed to book the slot");
+            setBookingError("Failed to book the slot. Please try again.");
           }
         } catch (error) {
           if (error.code == "ERR_BAD_REQUEST") {
             setPopup(true);
           } else {
-            alert("Error occurred while booking the slot");
+            setBookingError("Error occurred while booking the slot.");
           }
         }
       }
     } else {
-      alert("Please select a time slot");
+      setBookingError("Please select a time slot.");
     }
   };
 
@@ -202,6 +203,17 @@ export default function MentorBooking() {
     <div className=" bg-gray-50 p-6 min-h-[90vh]">
       {popup && (
         <PlansPopup onClose={() => setPopup(false)} />
+      )}
+      {bookingError && (
+        <div className="mx-auto max-w-7xl mb-4 flex items-center justify-between rounded-lg bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-800">
+          <span>{bookingError}</span>
+          <button
+            onClick={() => setBookingError("")}
+            className="ml-4 font-semibold hover:underline"
+          >
+            Dismiss
+          </button>
+        </div>
       )}
       <div className="mx-auto max-w-7xl space-y-8">
 

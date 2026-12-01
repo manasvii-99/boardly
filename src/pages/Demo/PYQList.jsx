@@ -9,8 +9,9 @@ export default function PYQList() {
   const [loading, setLoading] = useState(false);
   const [filter, setFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [notice, setNotice] = useState("");
   const navigate = useNavigate();
-  const { subject } = useParams();
+  const { class: userClass, subject } = useParams();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -19,7 +20,6 @@ export default function PYQList() {
 
         const currentYear = 2024;
         const years = Array.from({ length: 12 }, (_, i) => currentYear - i);
-        const userClass = window.location.pathname.split('/')[2];
 
         const mappedData = years.map(year => ({
           id: year.toString(),
@@ -40,23 +40,21 @@ export default function PYQList() {
     };
 
     fetchData();
-  }, [subject]);
+  }, [subject, userClass]);
 
   const handleAttemptClick = (item) => {
     if (item.tag === "Free") {
-      const userClass = window.location.pathname.split('/')[2];
       navigate(`/demo/${userClass}/${subject}/pyq`);
     } else {
-      alert("Please create an account to access this content.");
+      setNotice("Please create an account to access this content.");
     }
   };
 
   const topperSolutionClick = (item) => {
     if (item.tag === "Free") {
-      const userClass = window.location.pathname.split('/')[2];
       navigate(`/demo/${userClass}/${subject}/topper-solution`);
     } else {
-      alert("Please create an account to access this content.");
+      setNotice("Please create an account to access this content.");
     }
   };
 
@@ -64,7 +62,7 @@ export default function PYQList() {
     if (item.tag === "Free") {
       navigate(item.videoUrl);
     } else {
-      alert("Please create an account to access this content.");
+      setNotice("Please create an account to access this content.");
     }
   };
 
@@ -90,6 +88,18 @@ export default function PYQList() {
           <h2 className="text-lg text-gray-600">Previous Year Questions</h2>
         </div>
       </div>
+
+      {notice && (
+        <div className="mb-4 flex items-center justify-between rounded-lg bg-orange-50 border border-orange-200 px-4 py-3 text-sm text-orange-800">
+          <span>{notice}</span>
+          <button
+            onClick={() => setNotice("")}
+            className="ml-4 font-semibold hover:underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-col sm:flex-row justify-between mb-6 gap-4">
         <div className="relative flex-1 max-w-sm">

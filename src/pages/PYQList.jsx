@@ -74,6 +74,7 @@ export default function PYQList() {
   const [showVideo, setShowVideo] = useState(false);
   const [currentVideoUrl, setCurrentVideoUrl] = useState("");
   const [selectedPYQ, setSelectedPYQ] = useState(null);
+  const [notice, setNotice] = useState("");
   const navigate = useNavigate();
   const { subject } = useParams();
 
@@ -137,7 +138,7 @@ export default function PYQList() {
 
   const handleTopperSolutionClick = (item) => {
     if (item.tag === "Coming Soon") {
-      alert(`Coming soon on ${item.id === "2017" ? '20th Jan' : item.id === "2016" ? '20th Jan' : '20th Jan'}`);
+      setNotice(`${item.title} topper solution is coming soon!`);
     } else {
       navigate(`/subject/${subject}/pyq/${item.id}/topper-solution`);
     }
@@ -145,7 +146,7 @@ export default function PYQList() {
 
   const handleVideoClick = (item) => {
     if (item.tag === "Coming Soon") {
-      alert(`Coming soon on ${item.year === 2017 ? '20th Jan' : item.year === 2016 ? '20th Jan' : '20th Jan'}`);
+      setNotice(`${item.title} video solution is coming soon!`);
     } else {
       setCurrentVideoUrl(item.videoUrl);
       setShowVideo(true);
@@ -154,7 +155,7 @@ export default function PYQList() {
 
   const handleAttemptClick = (item) => {
     if (item.tag === "Coming Soon") {
-      alert(`Coming soon on ${item.id === "2017" ? '20th Jan' : item.id === "2016" ? '20th Jan' : '20th Jan'}`);
+      setNotice(`${item.title} is coming soon!`);
     } else {
       navigate(`/subject/${subject}/pyq/${item.id}/attempt`);
     }
@@ -186,6 +187,18 @@ export default function PYQList() {
           <h2 className="text-lg text-gray-600">Previous Year Questions</h2>
         </div>
       </div>
+
+      {notice && (
+        <div className="mb-4 flex items-center justify-between rounded-lg bg-orange-50 border border-orange-200 px-4 py-3 text-sm text-orange-800">
+          <span>{notice}</span>
+          <button
+            onClick={() => setNotice("")}
+            className="ml-4 font-semibold hover:underline"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-col sm:flex-row justify-between mb-6 gap-4">
         <div className="relative flex-1 max-w-sm">

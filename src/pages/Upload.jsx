@@ -60,13 +60,13 @@ function Upload() {
 
   const uploadFile = async (file, year) => {
     if (!file) {
-      alert("Please select a PDF file first!");
+      setStatus("Please select a PDF file first!");
       return;
     }
 
     const token = localStorage.getItem("token");
     if (!token) {
-      alert("Authentication token is missing. Please log in again.");
+      setStatus("Authentication token is missing. Please log in again.");
       return;
     }
 
@@ -183,7 +183,7 @@ function Upload() {
                           if (year) {
                             uploadFile(file, year); // Pass the extracted year
                           } else {
-                            alert("No valid year found in the selected paper title.");
+                            setStatus("No valid year found in the selected paper title.");
                           }
                         }}
                       />

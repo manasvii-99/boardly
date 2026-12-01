@@ -1,50 +1,27 @@
-# React + Vite
+# Boardly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Boardly is a React + Vite exam preparation platform for Class 10 & 12 students, featuring Previous Year Questions (PYQs), chapter-wise practice, topper solutions, paper evaluation uploads, and 1:1 mentor booking.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-//boardly
-//boardly
-//b
-//b
-//boardly
-//board
-//board
-//b
- 
-//b
-//b.
-//b.//
-// b
-//
-/
-//
-//
-//
-//
-//
-/
-/
-/
-//
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
-/
+- React 18 + Vite
+- Tailwind CSS
+- React Router v7
+- Framer Motion
+- Axios
+
+## Getting Started
+
+1. Copy `.env.example` to `.env` and fill in your environment variables.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Start the development server:
+   ```bash
+   npm run dev
+   ```
+4. Build for production:
+   ```bash
+   npm run build
+   ```
