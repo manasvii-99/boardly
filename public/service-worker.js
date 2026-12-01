@@ -1,9 +1,7 @@
-const CACHE_NAME = "BOARDLY-V1.0.0";
+const CACHE_NAME = "BOARDLY-V1.0.1";
 const CORE_ASSETS = [
   "/",
   "/index.html",
-  "/src/main.jsx",
-  "/styles.css",
   "/favicon.ico",
   "/manifest.json",
   "/icons/icon-16x16.png",
@@ -14,8 +12,7 @@ const CORE_ASSETS = [
   "/icons/icon-128x128.png",
   "/icons/icon-192x192.png",
   "/icons/icon-256x256.png",
-  "/icons/icon-512x512.png",
-  "/src/assets/banner.svg"
+  "/icons/icon-512x512.png"
 ];
 
 async function cacheCoreAssets() {
@@ -43,6 +40,15 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") {
+    return;
+  }
+
+  const requestUrl = new URL(event.request.url);
+  if (requestUrl.origin !== self.location.origin) {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
       return cachedResponse || fetch(event.request);
