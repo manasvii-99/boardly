@@ -1,1 +1,1 @@
-export const API_URL = 'https://boardly-be.vercel.app';
+export const API_URL = import.meta.env.VITE_API_URL || 'https://boardly-be.vercel.app';

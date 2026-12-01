@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useParams, useNavigate } from 'react-router-dom';
 import { FiArrowLeft } from 'react-icons/fi';
 import axios from 'axios';
+import DOMPurify from 'dompurify';
 import { API_URL } from '../shared/api';
 import PlansPopup from '../components/PlansPopup';
 
@@ -201,7 +202,7 @@ const TopperSolution = () => {
                     <div
                       className="text-gray-800"
                       dangerouslySetInnerHTML={{
-                        __html: renderTextWithImages(item.question),
+                        __html: DOMPurify.sanitize(renderTextWithImages(item.question)),
                       }}
                     />
                   </div>
@@ -237,7 +238,7 @@ const TopperSolution = () => {
                         <div
                           className="text-gray-700"
                           dangerouslySetInnerHTML={{
-                            __html: renderTextWithImages(item.answer),
+                            __html: DOMPurify.sanitize(renderTextWithImages(item.answer)),
                           }}
                         />
                       </div>

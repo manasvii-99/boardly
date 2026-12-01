@@ -11,7 +11,17 @@ export const AuthProvider = ({ children }) => {
 
   const [currentUser, setCurrentUser] = useState(() => {
     const storedUser = localStorage.getItem('currentUser');
-    return storedUser ? JSON.parse(storedUser) : null;
+    const token = localStorage.getItem('token');
+    if (!storedUser || !token) {
+      return null;
+    }
+    try {
+      return JSON.parse(storedUser);
+    } catch {
+      localStorage.removeItem('currentUser');
+      localStorage.removeItem('token');
+      return null;
+    }
   });
 
   const login = async (email, password) => {
@@ -45,7 +55,6 @@ export const AuthProvider = ({ children }) => {
     setCurrentUser(null);
     localStorage.removeItem('token');
     localStorage.removeItem('currentUser');
-    localStorage.clear();
     document.cookie.split(";").forEach((c) => {
       document.cookie = c
         .replace(/^ +/, "")
@@ -55,7 +64,7 @@ export const AuthProvider = ({ children }) => {
 
   const value = {
     currentUser,
-    isAuthenticated: !!currentUser,
+    isAuthenticated: Boolean(currentUser && localStorage.getItem('token')),
     login,
     signout,
   };

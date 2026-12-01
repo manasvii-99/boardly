@@ -18,10 +18,14 @@ function ContactForm() {
 
     const sendEmail = (e) => {
         e.preventDefault();
+        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_wvw6b88";
+        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_so10lhf";
+        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "hoJ1UE6r_Gr5Lcg9W";
+
         emailjs
             .send(
-                "service_wvw6b88",
-                "template_so10lhf",
+                serviceId,
+                templateId,
                 {
                     firstName: formData.firstName,
                     lastName: formData.lastName,
@@ -29,7 +33,7 @@ function ContactForm() {
                     phone: formData.phone,
                     message: formData.message,
                 },
-                "hoJ1UE6r_Gr5Lcg9W"
+                publicKey
             )
             .then(
                 (result) => {

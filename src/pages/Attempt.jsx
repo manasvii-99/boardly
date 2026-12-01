@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
+import DOMPurify from 'dompurify';
 import { useAuth } from '../context/AuthContext';
 import PlansPopup from '../components/PlansPopup';
 
@@ -201,7 +202,7 @@ export default function Attempt() {
           animate={{ opacity: 1, y: 0 }}
         >
           <h2 className="mb-4 text-xl font-semibold">Question {question.id}</h2>
-          <p className="mb-4" dangerouslySetInnerHTML={{ __html: questionTextWithImage }}></p>
+          <p className="mb-4" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(questionTextWithImage) }}></p>
           
           {question.options && Object.keys(question.options).length > 0 && (
             <div className="mb-6">
