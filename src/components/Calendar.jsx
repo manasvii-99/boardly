@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Flame } from "lucide-react";
+import { API_URL } from "../shared/api";
 
 export function Calendar() {
   const [activeDates, setActiveDates] = useState([]);
@@ -15,7 +16,7 @@ export function Calendar() {
     async function fetchActiveDates() {
       try {
         const token = localStorage.getItem("token");
-        const response = await fetch(`https://boardly-be.vercel.app/solve/markPaperDone`, {
+        const response = await fetch(`${API_URL}/solve/markPaperDone`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

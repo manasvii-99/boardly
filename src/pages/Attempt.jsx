@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import axios from 'axios';
 import DOMPurify from 'dompurify';
 import { useAuth } from '../context/AuthContext';
+import { API_URL } from '../shared/api';
 import PlansPopup from '../components/PlansPopup';
 
 export default function Attempt() {
@@ -28,7 +29,7 @@ export default function Attempt() {
     try {
       const token = localStorage.getItem('token');
       const response = await axios.post(
-        'https://boardly-be.vercel.app/solve/markYearQuestionDone',
+        `${API_URL}/solve/markYearQuestionDone`,
         { oid, subject, questionIndex },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -43,7 +44,7 @@ export default function Attempt() {
       try {
         const token = localStorage.getItem('token');
         const response = await axios.get(
-          `https://boardly-be.vercel.app/solve/yearwise/${userClass}/${year}`,
+          `${API_URL}/solve/yearwise/${userClass}/${year}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -88,7 +89,7 @@ export default function Attempt() {
       try {
         const token = localStorage.getItem('token');
         await axios.post(
-          `https://boardly-be.vercel.app/solve/markPaperDone`,
+          `${API_URL}/solve/markPaperDone`,
           { oid: year, subject },
           { headers: { Authorization: `Bearer ${token}` } }
         );

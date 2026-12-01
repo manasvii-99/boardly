@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { FiArrowLeft, FiSearch, FiChevronRight } from "react-icons/fi";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../shared/api";
 
 export default function ChapterList() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -33,7 +34,7 @@ export default function ChapterList() {
         }
 
         const response = await fetch(
-          `https://boardly-be.vercel.app/solve/chapters/${currentUser.userClass}/${subject}`,
+          `${API_URL}/solve/chapters/${currentUser.userClass}/${subject}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,

@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { useParams } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { API_URL } from "../shared/api";
 import PlansPopup from '../components/PlansPopup';
 
 const QuestionCard = ({ question, isActive, onClick, onStatusChange, onSolutionToggle, onFlagChange }) => (
@@ -124,7 +125,7 @@ export default function ChapterQuestions() {
         if (!token) throw new Error("User token is missing.");
 
         const response = await fetch(
-          `https://boardly-be.vercel.app/solve/chapters/${currentUser.userClass}/${subject}/${chapterId}`,
+          `${API_URL}/solve/chapters/${currentUser.userClass}/${subject}/${chapterId}`,
           { headers: { Authorization: `Bearer ${token}` } }
         );
 
@@ -167,8 +168,8 @@ export default function ChapterQuestions() {
 
       const questionIndex = questions.findIndex((q) => q.questionNumber === id);
       const endpoint = markAsDone
-        ? "https://boardly-be.vercel.app/solve/markQuestionDone"
-        : "https://boardly-be.vercel.app/solve/markQuestionUndone";
+        ? `${API_URL}/solve/markQuestionDone`
+        : `${API_URL}/solve/markQuestionUndone`;
 
       const response = await fetch(endpoint, {
         method: "POST",

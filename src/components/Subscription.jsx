@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { API_URL } from "../shared/api";
+import { loadRazorpayScript } from "../shared/razorpay";
 import plans from "../data/plans.json";
 import { motion } from 'framer-motion'
 import { Check, X } from 'lucide-react'
@@ -159,15 +160,7 @@ const SubscriptionComponent = () => {
         };
 
         initialize();
-
-        const script = document.createElement('script');
-        script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-        script.async = true;
-        document.body.appendChild(script);
-
-        return () => {
-            document.body.removeChild(script);
-        };
+        loadRazorpayScript();
     }, []);
 
     return (

@@ -96,7 +96,7 @@ export default function PYQList() {
 
         const pyqData = pyqResponse.data.questionPapers;
 
-        const userResponse = await fetch(`https://boardly-be.vercel.app/solve/markPaperDone`, {
+        const userResponse = await fetch(`${API_URL}/solve/markPaperDone`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
