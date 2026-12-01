@@ -1,9 +1,11 @@
 import { Suspense, lazy } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { Toaster } from "sonner";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { Navbar } from "./components/Navbar/Navbar";
 import { Sidebar } from "./components/Sidebar";
 import Loader from "./components/Loader";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 // Routes (lazy-loaded for code splitting)
 const Communities = lazy(() => import("./pages/Communities"));
@@ -59,7 +61,9 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <div className="min-h-screen">
-          <Suspense fallback={<Loader />}>
+          <Toaster richColors position="top-right" />
+          <ErrorBoundary>
+            <Suspense fallback={<Loader />}>
             <Routes>
               <Route path="/landing" element={<LandingPage />} />
               <Route path="/demo/:class" element={<Demo />} />
@@ -149,6 +153,7 @@ export default function App() {
             <Route path="*" element={<Navigate to="/404" replace />} />
           </Routes>
           </Suspense>
+          </ErrorBoundary>
         </div>
       </BrowserRouter>
     </AuthProvider>

@@ -5,6 +5,7 @@ import HeroImage from "../../assets/hero.svg"
 import { API_URL } from "../../shared/api";
 import { useNavigate } from 'react-router-dom';
 import { FaRegEye, FaRegEyeSlash } from 'react-icons/fa';
+import { toast } from 'sonner';
 import HeroTop from "./HeroTop/HeroTop";
 
 const passwordStrength = (password) => {
@@ -103,16 +104,15 @@ export default function Hero() {
 			});
 			console.log(response)
 			if (response.ok) {
-				console.log('OTP sent successfully');
-				setShowOtp(true)
+				toast.success('OTP sent to your email.');
+				setShowOtp(true);
 			} else {
 				const error = await response.json();
-				console.error('Error sending OTP:', error);
-				alert(`Error sending OTP: ${error.message}`);
+				toast.error(`Error sending OTP: ${error.message}`);
 			}
 		} catch (error) {
 			console.error('Error during OTP request:', error);
-			alert('Something went wrong. Please try again.');
+			toast.error('Something went wrong. Please try again.');
 		} finally {
 			setIsVerificationInProgress(false);
 		}
@@ -132,20 +132,19 @@ export default function Hero() {
 			});
 
 			if (response.ok) {
-				const result = await response.json();
-				console.log('OTP verification successful:', result);
+				await response.json();
+				toast.success('Email verified successfully!');
 				setIsEmailVerified(true); // Set email as verified
 				setShowOtp(false)
 				setShowEmailVerifyBtn(false)
 				setShowVerificationStatus(true)
 			} else {
 				const error = await response.json();
-				console.error('OTP verification failed:', error);
-				alert(`OTP verification failed: ${error.message}`);
+				toast.error(`OTP verification failed: ${error.message}`);
 			}
 		} catch (error) {
 			console.error('Error during OTP verification:', error);
-			alert('Something went wrong during OTP verification. Please try again.');
+			toast.error('Something went wrong during OTP verification. Please try again.');
 		}
 	};
 
@@ -154,18 +153,17 @@ export default function Hero() {
 		setPasswordsMatch(true);
 		setShowVerificationStatus(false)
 		if (isLogin) {
-			console.log('login');
 			try {
 				const loginSuccessful = await login(formData.email, formData.password);
 				if (loginSuccessful) {
-					console.log('Logged in successfully!');
+					toast.success('Logged in successfully!');
 					navigate('/', { state: { fromLogin: true } });
 				} else {
-					console('Invalid credentials. Please try again.');
+					toast.error('Invalid credentials. Please try again.');
 				}
 			} catch (error) {
 				console.error('Error during login:', error);
-				alert('Something went wrong during login. Please try again.');
+				toast.error('Something went wrong during login. Please try again.');
 			}
 		} else {
 			const apiUserClass = formData.class === '10th' ? '10' : '12';
@@ -188,18 +186,16 @@ export default function Hero() {
 				});
 
 				if (response.ok) {
-					const result = await response.json();
-					console.log('Signup successful:', result);
-					console.log('Signup successful! Please log in.');
+					await response.json();
+					toast.success('Signup successful! Please log in.');
 					setIsLogin(true);
 				} else {
 					const error = await response.json();
-					console.error('Signup failed:', error);
-					alert(`Signup failed: ${error.message}`);
+					toast.error(`Signup failed: ${error.message}`);
 				}
 			} catch (error) {
 				console.error('Error during signup:', error);
-				alert('Something went wrong during signup. Please try again.');
+				toast.error('Something went wrong during signup. Please try again.');
 			}
 		}
 	};
