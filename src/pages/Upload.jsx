@@ -53,9 +53,7 @@ function Upload() {
   }, []);
 
   const getYearFromTitle = (title) => {
-    let year = title[0] + title[1] + title[2] + title[3];
-    console.log(year);
-    return year;
+    return title[0] + title[1] + title[2] + title[3];
   };
 
   const uploadFile = async (file, year) => {

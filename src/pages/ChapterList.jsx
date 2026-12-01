@@ -18,9 +18,6 @@ export default function ChapterList() {
     const storedToken = localStorage.getItem("token");
     if (storedToken) {
       setToken(storedToken);
-      console.log("Token is present in local storage:", storedToken);
-    } else {
-      console.log("No token found in local storage");
     }
   }, []);
 

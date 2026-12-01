@@ -55,8 +55,6 @@ export default function Attempt() {
 
           setOid(response.data.data.questions._id);
 
-					console.log("subjectData", subjectData);
-
           if (subjectData) {
             const sections = [
               {
@@ -70,8 +68,6 @@ export default function Attempt() {
                 })),
               },
             ];
-
-						console.log("sections", sections);
 
             setQuizSections(sections);
             localStorage.setItem(sectionsKey, JSON.stringify(sections));
